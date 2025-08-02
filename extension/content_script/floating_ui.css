@@ -1,0 +1,409 @@
+/**
+ * Floating UI Styles for JSMacro Runner
+ * Styles for the floating popup interface
+ */
+
+.jsmacro-floating-ui {
+    position: fixed;
+    z-index: 2147483647; /* Maximum z-index */
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 320px;
+    min-width: 280px;
+    max-height: 400px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    pointer-events: none;
+}
+
+.jsmacro-floating-ui.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.jsmacro-floating-ui * {
+    box-sizing: border-box;
+}
+
+/* Header */
+.jsmacro-ui-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafbfc;
+    border-radius: 8px 8px 0 0;
+}
+
+.jsmacro-ui-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #24292e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.jsmacro-ui-subtitle {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    color: #6a737d;
+}
+
+/* Search */
+.jsmacro-search-container {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.jsmacro-search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5da;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.jsmacro-search-input:focus {
+    border-color: #0366d6;
+    box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.1);
+}
+
+.jsmacro-search-input::placeholder {
+    color: #959da5;
+}
+
+/* Macro List */
+.jsmacro-macro-list {
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.jsmacro-macro-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.jsmacro-macro-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.jsmacro-macro-list::-webkit-scrollbar-thumb {
+    background: #d1d5da;
+    border-radius: 3px;
+}
+
+.jsmacro-macro-list::-webkit-scrollbar-thumb:hover {
+    background: #959da5;
+}
+
+/* Macro Items */
+.jsmacro-macro-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background-color 0.1s ease;
+}
+
+.jsmacro-macro-item:hover,
+.jsmacro-macro-item.highlighted {
+    background: #f6f8fa;
+}
+
+.jsmacro-macro-item.selected {
+    background: #0366d6;
+    color: white;
+}
+
+.jsmacro-macro-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.jsmacro-macro-icon.text {
+    background: #28a745;
+    color: white;
+}
+
+.jsmacro-macro-icon.js {
+    background: #f1c40f;
+    color: #333;
+}
+
+.jsmacro-macro-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.jsmacro-macro-name {
+    font-weight: 500;
+    color: #24292e;
+    margin: 0 0 2px 0;
+    font-size: 13px;
+}
+
+.jsmacro-macro-item.selected .jsmacro-macro-name {
+    color: white;
+}
+
+.jsmacro-macro-description {
+    font-size: 11px;
+    color: #6a737d;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.jsmacro-macro-item.selected .jsmacro-macro-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.jsmacro-macro-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.jsmacro-macro-type {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.jsmacro-macro-type.text {
+    background: #e6ffed;
+    color: #28a745;
+}
+
+.jsmacro-macro-type.js {
+    background: #fff8e1;
+    color: #f57c00;
+}
+
+.jsmacro-macro-item.selected .jsmacro-macro-type {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.jsmacro-macro-usage {
+    font-size: 10px;
+    color: #959da5;
+}
+
+.jsmacro-macro-item.selected .jsmacro-macro-usage {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Create New Macro */
+.jsmacro-create-new {
+    padding: 12px 16px;
+    border-top: 1px solid #f0f0f0;
+    background: #fafbfc;
+}
+
+.jsmacro-create-button {
+    width: 100%;
+    padding: 8px 12px;
+    background: #0366d6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.jsmacro-create-button:hover {
+    background: #0256cc;
+}
+
+.jsmacro-create-button:active {
+    background: #024ea4;
+}
+
+/* Empty State */
+.jsmacro-empty-state {
+    padding: 32px 16px;
+    text-align: center;
+    color: #6a737d;
+}
+
+.jsmacro-empty-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+.jsmacro-empty-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    color: #24292e;
+}
+
+.jsmacro-empty-description {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Loading State */
+.jsmacro-loading {
+    padding: 20px;
+    text-align: center;
+    color: #6a737d;
+}
+
+.jsmacro-loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f0f0f0;
+    border-top: 2px solid #0366d6;
+    border-radius: 50%;
+    animation: jsmacro-spin 1s linear infinite;
+    margin: 0 auto 8px;
+}
+
+@keyframes jsmacro-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Keyboard Navigation Hints */
+.jsmacro-keyboard-hints {
+    padding: 8px 16px;
+    border-top: 1px solid #f0f0f0;
+    background: #fafbfc;
+    font-size: 11px;
+    color: #6a737d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.jsmacro-keyboard-hint {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.jsmacro-key {
+    padding: 2px 4px;
+    background: white;
+    border: 1px solid #d1d5da;
+    border-radius: 3px;
+    font-size: 10px;
+    font-family: monospace;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .jsmacro-floating-ui {
+        max-width: calc(100vw - 32px);
+        min-width: 260px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .jsmacro-floating-ui {
+        border-width: 2px;
+    }
+    
+    .jsmacro-macro-item.selected {
+        outline: 2px solid currentColor;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .jsmacro-floating-ui {
+        transition: none;
+    }
+    
+    .jsmacro-loading-spinner {
+        animation: none;
+    }
+}
+
+/* Dark mode support (if page has dark theme) */
+@media (prefers-color-scheme: dark) {
+    .jsmacro-floating-ui {
+        background: #1c1c1e;
+        border-color: #38383a;
+        color: #ffffff;
+    }
+    
+    .jsmacro-ui-header,
+    .jsmacro-create-new,
+    .jsmacro-keyboard-hints {
+        background: #2c2c2e;
+        border-color: #38383a;
+    }
+    
+    .jsmacro-ui-title {
+        color: #ffffff;
+    }
+    
+    .jsmacro-ui-subtitle,
+    .jsmacro-macro-description,
+    .jsmacro-macro-usage {
+        color: #98989a;
+    }
+    
+    .jsmacro-search-input {
+        background: #2c2c2e;
+        border-color: #38383a;
+        color: #ffffff;
+    }
+    
+    .jsmacro-search-input::placeholder {
+        color: #98989a;
+    }
+    
+    .jsmacro-macro-item:hover,
+    .jsmacro-macro-item.highlighted {
+        background: #2c2c2e;
+    }
+    
+    .jsmacro-macro-name {
+        color: #ffffff;
+    }
+    
+    .jsmacro-key {
+        background: #2c2c2e;
+        border-color: #38383a;
+        color: #ffffff;
+    }
+}
