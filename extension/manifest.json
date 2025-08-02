@@ -1,9 +1,9 @@
 {
 	"manifest_version": 2,
-	"version": "0.2.0.11",
-	"name": "Web Scraper",
-	"short_name": "Web Scraper",
-	"description": "Tool for data extraction from websites",
+	"version": "1.0.0",
+	"name": "JSMacro Runner",
+	"short_name": "JSMacro",
+	"description": "Chrome extension for running custom JavaScript and text macros via // trigger",
 	"permissions": ["<all_urls>", "tabs", "notifications", "storage", "unlimitedStorage", "downloads"],
 	"icons": {
 		"16": "assets/images/icon16.png",
@@ -15,7 +15,7 @@
 			"19": "assets/images/icon19.png",
 			"38": "assets/images/icon38.png"
 		},
-		"default_title": "Web Scraper",
+		"default_title": "JSMacro Runner",
 		"default_popup": "popup.html"
 	},
 	"options_page": "options_page/options.html",
@@ -25,8 +25,10 @@
 		"scripts": [
 			"assets/jquery-2.0.3.js",
 			"assets/jquery.whencallsequentially.js",
-			"assets/pouchdb-nightly.min.js",
 			"assets/base64.js",
+			"scripts/MacroTypes.js",
+			"scripts/MacroStorage.js",
+			"scripts/macro_samples.js",
 			"scripts/Selector.js",
 			"scripts/Selector/SelectorElement.js",
 			"scripts/Selector/SelectorGroup.js",
@@ -57,7 +59,11 @@
 		"assets/images/icon48.png",
 		"assets/images/icon128.png",
 		"assets/images/icon19.png",
-		"assets/images/icon38.png"
+		"assets/images/icon38.png",
+		"content_script/floating_ui.css",
+		"content_script/macro_creator.css",
+		"content_script/variable_forms.css",
+		"content_script/dom_selector.css"
 	],
 	"content_scripts": [
 		{
@@ -68,6 +74,9 @@
 				"assets/sugar-1.4.1.js",
 				"assets/css-selector/lib/CssSelector.js",
 				"assets/base64.js",
+				"scripts/MacroTypes.js",
+				"scripts/MacroStorage.js",
+				"scripts/macro_samples.js",
 				"scripts/DataExtractor.js",
 				"scripts/ContentSelector.js",
 				"scripts/Selector.js",
@@ -88,6 +97,9 @@
 				"scripts/Sitemap.js",
 				"scripts/ContentScript.js",
 				"scripts/BackgroundScript.js",
+				"content_script/macro_trigger.js",
+				"content_script/floating_ui.js",
+				"content_script/macro_engine.js",
 				"content_script/content_script.js"
 			],
 			"css": [
